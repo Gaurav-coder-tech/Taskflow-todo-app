@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - A simple and modern task management application.">
+    <title>TaskFlow | Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="todo-card">
+            <button id="themeToggle" class="theme-toggle" type="button">🌙</button>
+            <header class="header">
+                <p class="label">PRODUCTIVITY</p>
+                <h1>TaskFlow</h1>
+                <p>Organize your day, one task at a time.</p>
+            </header>
+            <section class="stats">
+                <div class="stat">
+                    <strong id="totalTasks">0</strong>
+                    <span>Total Tasks</span>
+                </div>
+                <div class="stat">
+                    <strong id="completedTasks">0</strong>
+                    <span>Completed</span>
+                </div>
+            </section>
+            <section class="add-section">
+                <div class="input-row">
+                    <input id="taskInput" type="text" placeholder="What needs to be done?" maxlength="100" autocomplete="off">
+                    <button id="addTask" class="add-btn" type="button">Add Task</button>
+                </div>
+                <div class="options">
+                    <select id="priority">
+                        <option value="low">🟢 Low Priority</option>
+                        <option value="medium" selected>🟡 Medium Priority</option>
+                        <option value="high">🔴 High Priority</option>
+                    </select>
+                </div>
+            </section>
+            <input id="searchInput" class="search" type="text" placeholder="🔍 Search tasks..." autocomplete="off">
+            <div class="filters">
+                <button class="filter active" data-filter="all">All</button>
+                <button class="filter" data-filter="completed">Completed</button>
+            </div>
+            <div class="priority-filter">
+                <label for="priorityFilter">Filter by priority:</label>
+                <select id="priorityFilter">
+                    <option value="all">All Priorities</option>
+                    <option value="high">🔴 High</option>
+                    <option value="medium">🟡 Medium</option>
+                    <option value="low">🟢 Low</option>
+                </select>
+            </div>
+            <ul id="taskList"></ul>
+            <p id="emptyMessage" class="empty">No tasks found.</p>
+            <footer>
+                <span id="taskCount">0 tasks remaining</span>
+                <button id="clearCompleted" class="clear" type="button">Clear Completed</button>
+            </footer>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

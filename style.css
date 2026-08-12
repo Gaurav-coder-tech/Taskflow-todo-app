@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: #1e293b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: 0.3s;
+}
+.app {
+    width: 100%;
+    max-width: 680px;
+}
+.todo-card {
+    position: relative;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+.theme-toggle:hover {
+    transform: rotate(15deg);
+}
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+.label {
+    color: #6366f1;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+.header h1 {
+    font-size: 40px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+.header p:last-child {
+    color: #64748b;
+    font-size: 14px;
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.stat {
+    text-align: center;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+.stat strong {
+    display: block;
+    color: #4f46e5;
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+.stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+    font-size: 14px;
+    background: #f8fafc;
+}
+#taskInput:focus,
+.search:focus,
+#priority:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+.add-btn {
+    border: none;
+    background: #4f46e5;
+    color: white;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.add-btn:hover {
+    background: #4338ca;
+}
+.options {
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+#priority {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    outline: none;
+}
+.search {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    outline: none;
+    margin-bottom: 12px;
+}
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+.filter {
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.filter:hover {
+    border-color: #6366f1;
+}
+.filter.active {
+    background: #4f46e5;
+    color: white;
+    border-color: #4f46e5;
+}
+.priority-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 12px;
+}
+#priorityFilter {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    outline: none;
+    cursor: pointer;
+}
+#priorityFilter:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+#taskList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #94a3b8;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+.task:hover {
+    transform: translateY(-1px);
+}
+.task.high {
+    border-left-color: #ef4444;
+}
+.task.medium {
+    border-left-color: #eab308;
+}
+.task.low {
+    border-left-color: #22c55e;
+}
+.task-content {
+    flex: 1;
+    min-width: 0;
+}
+.task-text {
+    display: block;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+    word-break: break-word;
+}
+.task-text.completed {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+.delete {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 7px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+.delete:hover {
+    background: #dc2626;
+    color: white;
+}
+.empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 20px;
+}
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 20px;
+    padding-top: 18px;
+    color: #64748b;
+    font-size: 12px;
+}
+.clear {
+    border: none;
+    background: transparent;
+    color: #4f46e5;
+    cursor: pointer;
+    font-weight: bold;
+}
+body.dark {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b);
+    color: #e2e8f0;
+}
+body.dark .todo-card {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+body.dark .header h1 {
+    color: white;
+}
+body.dark .header p:last-child {
+    color: #94a3b8;
+}
+body.dark .stat,
+body.dark #taskInput,
+body.dark .search,
+body.dark #priority,
+body.dark .filter,
+body.dark .task {
+    background: #0f172a;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+body.dark .task-text {
+    color: #cbd5e1;
+}
+body.dark .priority-filter {
+    color: #94a3b8;
+}
+body.dark #priorityFilter {
+    background: #0f172a;
+    border-color: #334155;
+    color: #cbd5e1;
+}
+body.dark footer {
+    border-color: #334155;
+}
+body.dark .theme-toggle {
+    background: #334155;
+    border-color: #475569;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+    .todo-card {
+        padding: 25px 18px;
+    }
+    .header h1 {
+        font-size: 34px;
+    }
+    .input-row {
+        flex-direction: column;
+    }
+    .add-btn {
+        padding: 12px;
+    }
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
